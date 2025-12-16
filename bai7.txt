@@ -1,0 +1,20 @@
+Prompt 1 
+“Viết hàm C kiểm tra số nguyên tố.”
+Kết quả AI trả về:
+Code ngắn
+Không có chú thích
+Cách làm đơn giản, chưa tối ưu
+Phù hợp khi chỉ cần code nhanh.
+
+Prompt 2 
+“Viết hàm C kiểm tra số nguyên tố, đầu vào là số nguyên dương n, có chú thích từng bước và tối ưu vòng lặp.”
+Kết quả AI trả về:
+Code có chú thích giải thích từng bước
+Kiểm tra đến căn bậc hai của số → chạy nhanh hơn
+Dễ đọc, dễ hiểu cho người mới học
+Phù hợp cho học tập và làm báo cáo.
+So sánh đơn giản
+Prompt ngắn → code đơn giản, ít giải thích
+Prompt dài và rõ → code tốt hơn, dễ hiểu hơn
+Kết luận
+Cách viết prompt càng rõ ràng thì AI trả lời càng đúng và chất lượng hơn.

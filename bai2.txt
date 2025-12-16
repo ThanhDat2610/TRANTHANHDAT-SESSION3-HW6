@@ -1,0 +1,92 @@
+BAI TAP: THU NGHIEM PROMPT AI (HAM KIEM TRA SO NGUYEN TO)
+
+================================
+1. DE BAI
+================================
+Chon mot ham don gian: kiem tra so nguyen to.
+Viet nhieu phien ban Prompt voi cach dien dat khac nhau (ngan, dai).
+So sanh ket qua AI sinh code va chi ra diem khac biet.
+
+================================
+2. PHIEN BAN PROMPT 1 (NGAN GON)
+================================
+Prompt 1:
+"Viet ham C kiem tra so nguyen to."
+
+================================
+KET QUA AI SINH CODE (PROMPT 1)
+================================
+
+#include <stdio.h>
+
+int isPrime(int n) {
+    if (n < 2) return 0;
+    for (int i = 2; i < n; i++) {
+        if (n % i == 0)
+            return 0;
+    }
+    return 1;
+}
+
+Nhan xet:
+- Code ngan gon
+- Khong co chu thich
+- Chua toi uu (lap toi n-1)
+- Kho hieu voi nguoi moi hoc
+
+================================
+3. PHIEN BAN PROMPT 2 (CHI TIET)
+================================
+Prompt 2:
+"Viet ham C kiem tra so nguyen to, co chu thich tung buoc,
+dau vao la so nguyen duong n, toi uu vong lap va de hieu cho nguoi moi hoc."
+
+================================
+KET QUA AI SINH CODE (PROMPT 2)
+================================
+
+#include <stdio.h>
+
+/*
+    Ham kiem tra so nguyen to
+    Dau vao: so nguyen duong n
+    Tra ve: 1 neu la so nguyen to, 0 neu khong phai
+*/
+int isPrime(int n) {
+    if (n < 2) {
+        return 0;   // So nho hon 2 khong phai so nguyen to
+    }
+
+    // Chi can kiem tra den can bac hai cua n
+    for (int i = 2; i * i <= n; i++) {
+        if (n % i == 0) {
+            return 0;   // Chia het => khong phai so nguyen to
+        }
+    }
+
+    return 1; // La so nguyen to
+}
+
+Nhan xet:
+- Co chu thich ro rang
+- De doc, phu hop nguoi moi hoc
+- Toi uu thuat toan
+- De tai su dung
+
+================================
+4. SO SANH KET QUA AI
+================================
+| Tieu chi | Prompt ngan | Prompt chi tiet |
+|--------|-------------|-----------------|
+| Do dai code | Ngan | Dai hon |
+| Chu thich | Khong | Co |
+| Hieu nang | Thap hon | Cao hon |
+| Do de hieu | Trung binh | Rat tot |
+| Doi tuong | Nguoi co kinh nghiem | Nguoi moi hoc |
+
+================================
+5. KET LUAN
+================================
+- Prompt cang chi tiet thi AI sinh code cang ro rang va chat luong hon.
+- Prompt ngan phu hop khi da biet ro yeu cau.
+- Viet prompt tot giup tan dung AI hieu qua hon trong hoc tap va lap trinh.

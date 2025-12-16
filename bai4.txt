@@ -1,0 +1,69 @@
+PROMPT SỬ DỤNG
+----------------
+“Đây là lỗi khi chạy code C: Segmentation fault (core dumped). 
+Hãy phân tích nguyên nhân và gợi ý sửa lỗi.”
+
+========================
+1. CODE C GỐC (BỊ LỖI)
+========================
+#include <stdio.h>
+
+int main() {
+    int arr[5] = {1, 2, 3, 4, 5};
+    for (int i = 0; i <= 5; i++) { 
+        printf("%d\n", arr[i]);
+    }
+    return 0;
+}
+
+========================
+2. KẾT QUẢ KHI CHẠY CODE
+========================
+Chương trình bị dừng đột ngột và hiển thị lỗi:
+
+Segmentation fault (core dumped)
+
+========================
+3. PHÂN TÍCH NGUYÊN NHÂN LỖI
+========================
+- Mảng arr được khai báo có kích thước 5 phần tử.
+- Chỉ số hợp lệ của mảng là từ arr[0] đến arr[4].
+- Vòng lặp for chạy với điều kiện i <= 5.
+- Khi i = 5, chương trình truy cập arr[5].
+- Đây là truy cập ngoài phạm vi mảng (out of bounds).
+- Hệ điều hành phát hiện truy cập bộ nhớ không hợp lệ và gây ra lỗi Segmentation fault.
+
+========================
+4. CÁCH SỬA LỖI
+========================
+Cách sửa đúng là điều chỉnh điều kiện vòng lặp:
+
+for (int i = 0; i < 5; i++)
+
+Hoặc dùng sizeof để an toàn hơn:
+
+for (int i = 0; i < sizeof(arr)/sizeof(arr[0]); i++)
+
+========================
+5. CODE ĐÃ SỬA
+========================
+#include <stdio.h>
+
+int main() {
+    int arr[5] = {1, 2, 3, 4, 5};
+    int n = sizeof(arr) / sizeof(arr[0]);
+
+    for (int i = 0; i < n; i++) {
+        printf("%d\n", arr[i]);
+    }
+    return 0;
+}
+
+========================
+6. KẾT LUẬN
+========================
+- Lỗi Segmentation fault thường do:
+  + Truy cập mảng ngoài phạm vi
+  + Con trỏ chưa được cấp phát hoặc trỏ tới vùng nhớ không hợp lệ
+  + Giải phóng bộ nhớ sai
+- Luôn kiểm tra giới hạn mảng và điều kiện vòng lặp để tránh lỗi.

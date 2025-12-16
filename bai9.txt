@@ -1,0 +1,30 @@
+Vấn đề của code
+Chương trình chạy không lỗi, nhưng kết quả giai thừa ra sai.
+Lý do là:
+Biến giai_thua được gán ban đầu bằng 0
+Trong vòng lặp lại lấy:
+giai_thua = giai_thua * i;
+Mà 0 nhân với số nào cũng bằng 0, nên kết quả cuối cùng luôn là 0
+Đây là lỗi logic, không phải lỗi cú pháp.
+Cách sửa
+Khi tính giai thừa, giá trị ban đầu phải là 1, không phải 0.
+Code đã sửa
+#include <stdio.h>
+
+int main() {
+    int n = 5;
+    int giai_thua = 1;   // sửa từ 0 thành 1
+
+    for (int i = 1; i <= n; i++) {
+        giai_thua = giai_thua * i;
+    }
+
+    printf("Giai thua cua %d la %d\n", n, giai_thua);
+    return 0;
+}
+Giải thích lại bằng lời của mình
+Giai thừa là phép nhân liên tiếp
+Nân thì phải bắt đầu từ 1
+Bắt đầu từ 0 thì coi như hỏng ngay từ đầu
+Sửa đúng giá trị khởi tạo là chương trình chạy đúng ngay.
+

@@ -1,0 +1,97 @@
+BAI TAP: REFACTOR CODE C
+
+================================
+1. DE BAI
+================================
+Refactor doan code C tinh tong cac so nguyen to nho hon N thanh phien ban ngan gon, de doc, co chu thich.
+So sanh code truoc va sau khi refactor, chi ra cac diem cai thien.
+
+================================
+2. CODE GOC (CHUA REFACTOR)
+================================
+
+#include <stdio.h>
+
+int main(){
+    int n,i,j,f,s=0;
+    printf("Nhap n: ");
+    scanf("%d",&n);
+    for(i=2;i<n;i++){
+        f=1;
+        for(j=2;j<i;j++){
+            if(i%j==0){
+                f=0;
+                break;
+            }
+        }
+        if(f==1){
+            s=s+i;
+        }
+    }
+    printf("Tong = %d",s);
+    return 0;
+}
+
+Nhan xet:
+- Ten bien ngan, kho hieu (i, j, f, s)
+- Tat ca logic dat trong ham main
+- Khong co chu thich
+- Thuat toan kiem tra so nguyen to chua toi uu
+
+================================
+3. CODE SAU KHI REFACTOR
+================================
+
+#include <stdio.h>
+
+/*
+    Ham kiem tra so nguyen to
+    Tra ve 1 neu la so nguyen to, 0 neu khong phai
+*/
+int isPrime(int number) {
+    if (number < 2) {
+        return 0;
+    }
+    for (int i = 2; i * i <= number; i++) {
+        if (number % i == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+/*
+    Ham tinh tong cac so nguyen to nho hon n
+*/
+int sumOfPrimes(int n) {
+    int sum = 0;
+    for (int i = 2; i < n; i++) {
+        if (isPrime(i)) {
+            sum += i;
+        }
+    }
+    return sum;
+}
+
+int main() {
+    int n;
+    printf("Nhap n: ");
+    scanf("%d", &n);
+    int result = sumOfPrimes(n);
+    printf("Tong cac so nguyen to nho hon %d = %d", n, result);
+    return 0;
+}
+
+================================
+4. SO SANH VA DIEM CAI THIEN
+================================
+- Code de doc hon va ro rang hon
+- Ten bien va ten ham co y nghia
+- Tach chuc nang thanh cac ham rieng
+- Co them chu thich
+- Toi uu vong lap kiem tra so nguyen to (chi lap den can bac hai)
+
+================================
+5. KET LUAN
+================================
+Refactor code giup chuong trinh de hieu, de bao tri, tai su dung va nang cao hieu nang.

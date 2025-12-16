@@ -1,0 +1,23 @@
+Phân tích ngắn gọn, dễ hiểu:
+
+Mảng arr có kích thước 3, nên chỉ truy cập được các chỉ số 0, 1, 2.
+
+arr[3] là vượt quá giới hạn mảng → truy cập vùng nhớ không hợp lệ.
+
+Vì vậy chương trình có thể lỗi runtime hoặc crash.
+
+Cách sửa:
+
+Chỉ truy cập các phần tử hợp lệ trong mảng (0 đến 2).
+
+Nếu muốn in phần tử cuối, dùng arr[2].
+
+Code đã sửa:
+#include <stdio.h>
+
+int main() {
+    int arr[3] = {1, 2, 3};
+    printf("%d\n", arr[2]); // truy cập hợp lệ
+    return 0;
+}
+Kết quả in ra3 

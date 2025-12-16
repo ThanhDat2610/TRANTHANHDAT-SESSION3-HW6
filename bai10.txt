@@ -1,0 +1,22 @@
+Prompt đưa cho AI
+“Code chạy không báo lỗi nhưng ra kết quả sai, hãy giải thích lỗi logic và sửa.”
+Lỗi của chương trình
+Chương trình không bị lỗi khi chạy, nhưng kết quả giai thừa luôn ra 0.
+Nguyên nhân là:
+Biến giai_thua ban đầu được gán bằng 0
+Trong vòng lặp lại đem nhân tiếp
+Mà 0 nhân với số nào cũng bằng 0, nên kết quả không bao giờ đúng
+Đây là lỗi logic, không phải lỗi cú pháp.
+Code đã sửa
+#include <stdio.h>
+
+int main() {
+    int n = 5;
+    int giai_thua = 1;   // phải khởi tạo bằng 1
+
+    for (int i = 1; i <= n; i++) {
+        giai_thua = giai_thua * i;
+    }
+
+    printf("Giai thua cua %d la %d\n", n, giai_thua);
+    return 0;

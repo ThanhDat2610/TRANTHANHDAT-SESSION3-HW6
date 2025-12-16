@@ -1,0 +1,24 @@
+Hàm cần kiểm tra
+Hàm isEven dùng để kiểm tra một số có phải số chẵn hay không.
+Nếu là số chẵn thì trả về 1, còn lại trả về 0.
+Prompt đưa cho AI
+“Viết thêm các test case để kiểm thử hàm này, gồm trường hợp bình thường, biên và bất thường. In kết quả bằng printf.”
+Test case AI đưa ra
+AI kiểm tra các trường hợp:
+Số chẵn: 2
+Số lẻ: 3
+Trường hợp biên: 0
+Số âm: -4, -5
+Các test này giúp kiểm tra xem hàm có chạy đúng với những trường hợp phổ biến không.
+Test case tự nghĩ thêm
+Ngoài các test trên, em tự thêm:
+1: số dương nhỏ nhất
+1000000: số chẵn lớn
+999999: số lẻ lớn
+Những test này để xem hàm có lỗi khi gặp số rất lớn hay không.
+So sánh
+Test của AI: đủ các trường hợp cơ bản, dùng được ngay.
+Test tự nghĩ thêm: kiểm tra sâu hơn, đặc biệt với số lớn.
+Kết luận
+AI giúp tạo test nhanh và tiện,
+nhưng người học vẫn nên tự nghĩ thêm test để kiểm tra kỹ hơn.

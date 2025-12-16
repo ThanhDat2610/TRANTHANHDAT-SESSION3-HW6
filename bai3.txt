@@ -1,0 +1,88 @@
+BAI TAP: ANH HUONG CUA YEU CAU VE DO DOC CODE TRONG PROMPT AI
+
+================================
+1. DE BAI
+================================
+Viet prompt yeu cau AI sinh ra cung mot ham C,
+nhung thay doi dieu kien trong prompt:
+- Phien ban 1: Khong yeu cau ro rang ve cach viet code
+- Phien ban 2: Yeu cau code de doc, ten bien ro rang, co chu thich tung dong
+
+Quan sat va so sanh ket qua AI sinh code.
+
+================================
+2. PHIEN BAN PROMPT 1 (KHONG YEUK CAU CHI TIET)
+================================
+Prompt 1:
+"Viet ham C tinh tong cac so le nho hon n."
+
+================================
+KET QUA AI SINH CODE (PROMPT 1)
+================================
+
+int sumOdd(int n){
+    int s=0;
+    for(int i=1;i<n;i++){
+        if(i%2!=0)
+            s+=i;
+    }
+    return s;
+}
+
+Nhan xet:
+- Code ngan gon
+- Ten bien ngan (s, i)
+- Khong co chu thich
+- Kho hieu voi nguoi moi hoc
+
+================================
+3. PHIEN BAN PROMPT 2 (YEU CAU DE DOC + CHU THICH)
+================================
+Prompt 2:
+"Viet ham C tinh tong cac so le nho hon n.
+Code de doc, dat ten bien ro rang va co chu thich tung dong lenh."
+
+================================
+KET QUA AI SINH CODE (PROMPT 2)
+================================
+
+/*
+    Ham tinh tong cac so le nho hon n
+    Dau vao: so nguyen duong n
+    Dau ra: tong cac so le nho hon n
+*/
+int sumOddNumbers(int n) {
+    int sum = 0;                 // Bien luu tong cac so le
+
+    for (int number = 1; number < n; number++) {  // Duyet cac so tu 1 den n-1
+        if (number % 2 != 0) {    // Neu la so le
+            sum += number;        // Cong vao tong
+        }
+    }
+
+    return sum;                  // Tra ve ket qua
+}
+
+Nhan xet:
+- Code de doc, ro rang
+- Ten bien va ten ham co y nghia
+- Co chu thich tung buoc
+- Phu hop cho nguoi moi hoc
+
+================================
+4. SO SANH HAI PHIEN BAN CODE
+================================
+| Tieu chi | Prompt 1 | Prompt 2 |
+|--------|----------|----------|
+| Do dai code | Ngan | Dai hon |
+| Ten bien | Ngan, kho hieu | Ro rang |
+| Chu thich | Khong | Co |
+| Do de doc | Trung binh | Rat tot |
+| Doi tuong su dung | Lap trinh vien co kinh nghiem | Nguoi moi hoc |
+
+================================
+5. NHAN XET VA KET LUAN
+================================
+- Khi prompt khong yeu cau ro rang, AI sinh code ngan gon nhung kho doc.
+- Khi prompt co them dieu kien ve do doc va chu thich, AI sinh code chat luong hon.
+- Viet prompt cu the giup AI hieu dung muc tieu va sinh ra ket qua phu hop hon.

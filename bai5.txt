@@ -1,0 +1,91 @@
+========================
+BÀI THỰC HÀNH: PHÂN TÍCH PROMPT & LỖI SEGMENTATION FAULT
+========================
+
+========================
+1. ĐOẠN CODE C BỊ LỖI
+========================
+#include <stdio.h>
+
+int main() {
+    int arr[5] = {10, 20, 30, 40, 50};
+    for (int i = 0; i <= 5; i++) {
+        printf("%d\n", arr[i]);
+    }
+    return 0;
+}
+
+========================
+2. LỖI KHI CHẠY CHƯƠNG TRÌNH
+========================
+Segmentation fault (core dumped)
+
+========================
+3. PROMPT 1 (NGẮN GỌN – CHỈ YÊU CẦU SỬA LỖI)
+========================
+“Hãy sửa lỗi Segmentation fault trong đoạn code C sau.”
+
+------------------------
+CÂU TRẢ LỜI TƯƠNG ỨNG
+------------------------
+- Lỗi do vòng lặp chạy sai điều kiện.
+- Sửa điều kiện từ i <= 5 thành i < 5.
+
+Code sửa:
+for (int i = 0; i < 5; i++)
+
+=> Trả lời ngắn, tập trung vào kết quả cuối cùng.
+
+========================
+4. PROMPT 2 (CHI TIẾT – GIẢI THÍCH NGUYÊN NHÂN + MINH HỌA)
+========================
+“Hãy giải thích chi tiết tại sao xảy ra lỗi Segmentation fault,
+minh họa bằng sơ đồ bộ nhớ, và gợi ý cách sửa.”
+
+------------------------
+CÂU TRẢ LỜI TƯƠNG ỨNG
+------------------------
+* Nguyên nhân lỗi:
+- Mảng arr có 5 phần tử.
+- Bộ nhớ cấp phát cho arr:
+
+Chỉ số:   0    1    2    3    4
+Giá trị: 10   20   30   40   50
+Địa chỉ: [ ][ ][ ][ ][ ]
+
+- Vòng lặp chạy đến i = 5.
+- Khi truy cập arr[5], chương trình truy cập vùng nhớ không thuộc mảng.
+
+Minh họa:
+arr[0]  arr[1]  arr[2]  arr[3]  arr[4]  | arr[5]
+ [OK]    [OK]    [OK]    [OK]    [OK]    | [LỖI]
+
+- Hệ điều hành phát hiện truy cập bộ nhớ trái phép.
+- Chương trình bị dừng với lỗi Segmentation fault.
+
+* Cách sửa:
+- Giới hạn vòng lặp đúng phạm vi mảng.
+- Dùng sizeof để tránh lỗi tương tự trong tương lai.
+
+========================
+5. SO SÁNH HAI PROMPT
+========================
+| Tiêu chí | Prompt 1: “Sửa lỗi” | Prompt 2: “Giải thích + sửa” |
+|--------|---------------------|-------------------------------|
+| Độ chi tiết | Thấp | Cao |
+| Giải thích nguyên nhân | Không | Có |
+| Minh họa bộ nhớ | Không | Có |
+| Hiểu bản chất lỗi | Hạn chế | Rõ ràng |
+| Giá trị học tập | Thấp | Cao |
+
+========================
+6. NHẬN XÉT & KẾT LUẬN
+========================
+- Prompt ngắn gọn chỉ giúp sửa lỗi nhanh.
+- Prompt chi tiết giúp:
+  + Hiểu rõ nguyên nhân gốc rễ.
+  + Nắm được cách bộ nhớ hoạt động.
+  + Tránh lặp lại lỗi tương tự.
+  + Phù hợp cho học tập và ôn thi.
+
+=> Prompt càng chi tiết thì câu trả lời càng sâu và có giá trị học thuật cao.
